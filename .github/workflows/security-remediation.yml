@@ -15,9 +15,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Generate compatible dependency updates
+      - name: Repair dependency resolution and audit
         run: |
-          npm audit fix --package-lock-only --ignore-scripts || true
+          npm pkg set 'dependencies.react-router=^4.3.1' 'dependencies.react-router-dom=^4.3.1'
+          npm pkg set 'dependencies.react-scripts=5.0.1' 'dependencies.axios=^1.0.0'
+          npm install --package-lock-only --ignore-scripts --legacy-peer-deps --no-audit
+          npm audit fix --package-lock-only --ignore-scripts --legacy-peer-deps || true
           npm audit --json > security-audit.json || true
       - name: Upload candidate lockfile and audit
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -29,7 +32,7 @@ jobs:
             security-audit.json
       - name: Install and verify
         run: |
-          npm ci --ignore-scripts
+          npm ci --ignore-scripts --legacy-peer-deps
           CI=true npm test -- --watchAll=false
           npm run build
           npm audit --audit-level=low
