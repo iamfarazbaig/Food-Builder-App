@@ -1,7 +1,5 @@
-import { addDecorator, configure } from '@storybook/react';
-import StoryRouter from 'storybook-react-router'
+import { configure } from '@storybook/react';
 
-addDecorator(StoryRouter());
 function loadStories() {
   require('../src/stories');
 }
