@@ -86,3 +86,14 @@ A screenshot showing the component stories from Storybook
 [image1]: ./screen1.png
 [image2]: ./screen2.png
 [stories]: ./storybook.png
+
+## Local development and security checks
+
+Use Node.js 24 and npm. The app now uses Vite (replacing the unsupported Create React App toolchain) and React 18.
+
+- `npm ci`: reproducible installation from the committed lockfile
+- `npm start`: development server
+- `npm test`: regression tests
+- `npm run build`: production bundle in `build/`
+- `npm run storybook` or `npm run build-storybook`: component previews
+- `npm audit --audit-level=low`: audit the complete dependency graph
