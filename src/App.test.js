@@ -1,9 +1,11 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { renderToString } from 'react-dom/server';
+import { Provider } from 'react-redux';
+import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import store from './store/store';
 
-it('renders without crashing', () => {
-  const div = document.createElement('div');
-  ReactDOM.render(<App />, div);
-  ReactDOM.unmountComponentAtNode(div);
+it('renders the app with its router and store', () => {
+  const html = renderToString(<Provider store={store}><MemoryRouter initialEntries={['/auth']}><App /></MemoryRouter></Provider>);
+  expect(html).toContain('Food Builder');
 });

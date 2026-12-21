@@ -1,5 +1,4 @@
 import React, {Component,Fragment} from 'react'
-import { bold } from 'ansi-colors';
 import Button from '../../UI/Button/Button'
 
 class OrderSummary extends Component {
@@ -9,7 +8,7 @@ class OrderSummary extends Component {
     .map(iKey => {
         return ( 
         <li key={iKey}>
-            <span style = {{textDecorationStyle:bold}}>
+            <span style = {{fontWeight:'bold'}}>
                 {iKey}
             </span> : {this.props.ingredients[iKey]}
         </li> )
